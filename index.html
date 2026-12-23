@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1B32">
+  <title>Centro Luz Azul. Terapias holísticas en Toay, La Pampa</title>
+  <meta name="description" content="Silvia Dal Santo, terapeuta holística en Toay, La Pampa. Reiki, tarot egipcio y runas, registros akáshicos, biodescodificación y carta natal. Turnos por WhatsApp al 2954-529371.">
+  <meta property="og:title" content="Centro Luz Azul. Terapias holísticas en Toay, La Pampa">
+  <meta property="og:description" content="Reiki, tarot egipcio y runas, registros akáshicos, biodescodificación y carta natal con Silvia Dal Santo. Turnos por WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <div class="pagina">
+    <header class="barra">
+      <a class="barra-marca" href="#inicio">Centro Luz Azul</a>
+      <nav aria-label="Secciones">
+        <a href="#sesiones">Sesiones</a>
+        <a href="#anio">Tu número de 2027</a>
+        <a href="#akashicos">Registros akáshicos</a>
+        <a href="#preguntas">Preguntas</a>
+        <a data-wa="Hola Silvia. Quiero hacerte una consulta.">WhatsApp</a>
+      </nav>
+    </header>
+
+    <main id="inicio">
+      <div class="portada">
+        <div>
+          <div id="cielo"></div>
+          <h1>Centro Luz Azul</h1>
+          <p class="portada-datos">Terapias holísticas con Silvia Dal Santo en Toay, La Pampa. Reiki, tarot egipcio y runas, registros akáshicos, biodescodificación y astrología.</p>
+          <p>Turnos presenciales y online. Se reservan por WhatsApp al <a data-wa="Hola Silvia. Quiero reservar un turno.">2954-529371</a>.</p>
+          <p class="nota">El dibujo es la Cruz del Sur con sus dos Punteros, que se ven todas las noches del año desde Toay.</p>
+        </div>
+
+        <section aria-labelledby="orientador-titulo">
+          <h2 id="orientador-titulo">¿Qué te trae hoy?</h2>
+          <p>Elegí la frase que más se parece a lo que estás viviendo y te decimos por dónde empezar.</p>
+          <ul class="orientador-opciones" id="orientador"></ul>
+          <div class="resultado" id="orientador-resultado" hidden aria-live="polite"></div>
+        </section>
+      </div>
+
+      <section class="seccion" id="sesiones">
+        <h2>Las sesiones</h2>
+        <div class="sesiones" id="lista-sesiones"></div>
+      </section>
+
+      <section class="seccion dos-columnas" id="anio">
+        <div>
+          <h2>Tu número de 2027</h2>
+          <p>En numerología cada persona vive el año con un número propio, que sale de su día y su mes de nacimiento. 2027 suma 11 y es un año maestro para todo el mundo.</p>
+          <p>Poné tu nombre y tu cumpleaños y mirá cuál te toca. Los datos no se guardan ni salen de tu teléfono.</p>
+        </div>
+        <div>
+          <form id="form-anio" novalidate>
+            <div class="campo">
+              <label for="anio-nombre">Tu nombre</label>
+              <input id="anio-nombre" type="text" autocomplete="given-name">
+            </div>
+            <div class="campo">
+              <label for="anio-dia">Día y mes de tu cumpleaños</label>
+              <div class="fila fila-dos">
+                <input id="anio-dia" type="number" inputmode="numeric" min="1" max="31" placeholder="Día">
+                <select id="anio-mes" aria-label="Mes"></select>
+              </div>
+            </div>
+            <button class="boton" type="submit">Ver mi número</button>
+          </form>
+          <div class="aviso error" id="anio-error" role="alert" hidden></div>
+          <div class="resultado" id="anio-resultado" hidden aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="seccion dos-columnas" id="akashicos">
+        <div>
+          <h2>Prepará tu lectura de registros akáshicos</h2>
+          <p>La lectura se hace con tu nombre completo y tu fecha de nacimiento. Traés una pregunta o un tema y Silvia te cuenta lo que aparece, con palabras simples.</p>
+          <p>Completá estos datos y se arma el mensaje para mandarle por WhatsApp. Si no sabés cómo armar la pregunta, escribí el tema con tus palabras y Silvia te ayuda. La sesión es presencial.</p>
+        </div>
+        <form id="form-akashicos" novalidate>
+          <div class="campo">
+            <label for="ak-nombre">Nombre completo</label>
+            <input id="ak-nombre" type="text" autocomplete="name">
+          </div>
+          <div class="campo">
+            <label for="ak-fecha">Fecha de nacimiento</label>
+            <input id="ak-fecha" type="date">
+          </div>
+          <div class="campo">
+            <label for="ak-tema">¿Sobre qué querés preguntar?</label>
+            <select id="ak-tema">
+              <option>Una relación</option>
+              <option>El trabajo</option>
+              <option>Una decisión que tengo que tomar</option>
+              <option>Algo que se repite en mi familia</option>
+              <option>Lo que estoy atravesando ahora</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="ak-pregunta">Tu pregunta o tu tema (opcional)</label>
+            <textarea id="ak-pregunta"></textarea>
+          </div>
+          <button class="boton" type="submit">Mandar por WhatsApp</button>
+          <div class="aviso error" id="ak-error" role="alert" hidden></div>
+        </form>
+      </section>
+
+      <section class="seccion" id="regalo">
+        <h2>Regalá una sesión</h2>
+        <p class="portada-datos">Hay vales para regalar cualquiera de las sesiones. Llegan por WhatsApp con el nombre de quien lo recibe, el tuyo y una dedicatoria.</p>
+        <a class="boton" data-wa="Hola Silvia. Quiero regalar una sesión.">Pedir un vale por WhatsApp</a>
+      </section>
+
+      <section class="seccion preguntas" id="preguntas">
+        <h2>Preguntas frecuentes</h2>
+        <div id="lista-preguntas"></div>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <p>Silvia Dal Santo, terapeuta holística. Centro Luz Azul, Toay, La Pampa.</p>
+      <p>WhatsApp <a data-wa="Hola Silvia. Quiero hacerte una consulta.">2954-529371</a>. Instagram <a href="https://www.instagram.com/centroluzazul/" rel="noopener">@centroluzazul</a>.</p>
+      <p>Las terapias holísticas acompañan y no reemplazan una consulta médica ni psicológica.</p>
+    </footer>
+  </div>
+  <script src="js/config.js"></script>
+  <script src="js/datos/numeros.js"></script>
+  <script src="js/calculo/numerologia.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/publico.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0B1B32">
+  <title>Lecturas para mandar. Centro Luz Azul</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <div class="pagina">
+    <header class="barra">
+      <span class="barra-marca">Centro Luz Azul</span>
+      <nav><a href="index.html">Ver la web pública</a></nav>
+    </header>
+
+    <main>
+      <section id="paso-tipo">
+        <h1>Lecturas para mandar</h1>
+        <p class="portada-datos">Elegí la lectura, cargá los datos de quien consulta y mandala por WhatsApp con tu firma.</p>
+        <ul class="tipos" id="tipos"></ul>
+      </section>
+
+      <section id="paso-form" hidden>
+        <button class="boton boton-linea" type="button" id="volver">Elegir otra lectura</button>
+        <h1 id="form-titulo"></h1>
+        <p class="portada-datos" id="form-bajada"></p>
+        <form id="form" novalidate></form>
+        <div class="aviso error" id="form-error" role="alert" hidden></div>
+        <div class="acciones">
+          <button class="boton" type="submit" form="form">Armar la lectura</button>
+        </div>
+      </section>
+
+      <section id="paso-vista" hidden>
+        <h2>Antes de mandar</h2>
+        <p class="nota">Los textos con borde punteado se pueden corregir: tocá y escribí con tus palabras.</p>
+        <div class="campo">
+          <label for="nota">Unas palabras tuyas (opcional)</label>
+          <textarea id="nota" placeholder="Un mensaje personal que va al final de la lectura."></textarea>
+        </div>
+        <div class="campo">
+          <label for="telefono">WhatsApp de quien la recibe (opcional)</label>
+          <input id="telefono" inputmode="tel" autocomplete="off" placeholder="2954 123456">
+          <p class="ayuda">Con característica, sin 0 ni 15. Si lo dejás vacío, WhatsApp te deja elegir el contacto.</p>
+        </div>
+        <div class="aviso" id="aviso-enlace" hidden>La herramienta se está usando desde un archivo de esta computadora, así que el enlace todavía no le sirve a otra persona. Mandá la placa o el PDF. Cuando la carpeta esté publicada en internet, el enlace sale solo.</div>
+        <div class="acciones">
+          <button class="boton" type="button" id="enviar">Mandar por WhatsApp</button>
+          <button class="boton boton-linea" type="button" id="copiar-mensaje">Copiar el mensaje</button>
+          <button class="boton boton-linea" type="button" id="copiar-enlace">Copiar el enlace</button>
+          <button class="boton boton-linea" type="button" id="compartir-placa">Compartir la placa</button>
+          <button class="boton boton-linea" type="button" id="bajar-placa">Descargar la placa</button>
+          <button class="boton boton-linea" type="button" id="abrir">Abrir para guardar en PDF</button>
+        </div>
+        <p class="nota" id="estado" role="status"></p>
+        <div class="vista-previa lectura" id="vista"></div>
+      </section>
+
+      <section class="seccion" id="historial-seccion" hidden>
+        <h2>Últimas lecturas armadas en este dispositivo</h2>
+        <ul class="historial" id="historial"></ul>
+        <button class="boton boton-linea" type="button" id="borrar-historial">Borrar la lista</button>
+      </section>
+    </main>
+  </div>
+  <script src="js/config.js"></script>
+  <script src="js/datos/numeros.js"></script>
+  <script src="js/datos/tarot.js"></script>
+  <script src="js/datos/signos.js"></script>
+  <script src="js/calculo/numerologia.js"></script>
+  <script src="js/calculo/astro.js"></script>
+  <script src="js/lecturas.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/herramienta.js"></script>
+</body>
+</html>

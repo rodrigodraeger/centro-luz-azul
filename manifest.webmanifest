@@ -1,0 +1,9 @@
+{
+  "name": "Lecturas Centro Luz Azul",
+  "short_name": "Lecturas",
+  "start_url": "herramienta.html",
+  "display": "standalone",
+  "background_color": "#0B1B32",
+  "theme_color": "#0B1B32",
+  "lang": "es-AR"
+}
