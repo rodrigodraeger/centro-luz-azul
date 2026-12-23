@@ -59,7 +59,15 @@
 
   function runa(r) {
     const n = el('div', 'naipe naipe-runa');
-    n.innerHTML = `<svg viewBox="0 0 20 30" aria-hidden="true"><path d="${r.trazos}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 20 30');
+    svg.setAttribute('aria-hidden', 'true');
+    const trazo = document.createElementNS(NS, 'path');
+    const atributos = { d: r.trazos, fill: 'none', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
+    for (const nombre in atributos) trazo.setAttribute(nombre, atributos[nombre]);
+    svg.append(trazo);
+    n.append(svg);
     n.append(el('span', 'naipe-nombre', r.nombre));
     return n;
   }

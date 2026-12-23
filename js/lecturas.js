@@ -301,8 +301,8 @@
   };
 
   function armar(d) {
+    if (!Object.hasOwn(ARMADORES, d.t)) throw new Error('Tipo de lectura desconocido');
     const armador = ARMADORES[d.t];
-    if (!armador) throw new Error(`Tipo de lectura desconocido: ${d.t}`);
     const tx = (id, porDefecto) => (d.x && d.x[id] !== undefined ? d.x[id] : porDefecto);
     const modelo = armador(d, tx);
     modelo.tipo = d.t;
