@@ -13,7 +13,7 @@
   <div class="pagina">
     <header class="barra">
       <span class="barra-marca">Centro Luz Azul</span>
-      <nav><a href="index.html">Ver la web pública</a></nav>
+      <nav><a href="armado.html">Armado completo</a><a href="index.html">Ver la web pública</a></nav>
     </header>
 
     <main>
@@ -41,6 +41,27 @@
           <label for="nota">Unas palabras tuyas (opcional)</label>
           <textarea id="nota" placeholder="Un mensaje personal que va al final de la lectura."></textarea>
         </div>
+        <details class="plegable" id="rg">
+          <summary>Es un regalo</summary>
+          <div class="campo">
+            <label for="rg-de">¿Quién lo regala?</label>
+            <input id="rg-de" type="text" autocomplete="off" placeholder="Tu hija Caro">
+          </div>
+          <div class="campo">
+            <label for="rg-oc">Ocasión</label>
+            <select id="rg-oc">
+              <option value="">Sin ocasión</option>
+              <option value="navidad">Navidad</option>
+              <option value="anio">Año nuevo</option>
+              <option value="reyes">Reyes</option>
+              <option value="cumple">Cumpleaños</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="rg-msj">Dedicatoria (opcional)</label>
+            <textarea id="rg-msj"></textarea>
+          </div>
+        </details>
         <div class="campo">
           <label for="telefono">WhatsApp de quien la recibe (opcional)</label>
           <input id="telefono" inputmode="tel" autocomplete="off" placeholder="2954 123456">
@@ -74,6 +95,7 @@
   <script src="js/calculo/astro.js"></script>
   <script src="js/lecturas.js"></script>
   <script src="js/render.js"></script>
+  <script src="js/envio.js"></script>
   <script src="js/herramienta.js"></script>
 </body>
 </html>

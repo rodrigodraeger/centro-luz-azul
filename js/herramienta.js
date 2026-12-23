@@ -1,25 +1,15 @@
 (function () {
   const N = Numerologia;
-  const A = Astro;
   const D = Datos;
   const el = Render.el;
   const CLAVE_HISTORIAL = 'luzazul_lecturas';
+  const SIN_DEDICATORIA = ['regalo', 'sesion', 'grupo'];
   const TOPE_HISTORIAL = 40;
 
   const estado = { tipo: null, datos: null };
   const $ = (id) => document.getElementById(id);
 
-  function sacar(total, cantidad) {
-    const mazo = Array.from({ length: total }, (_, i) => i);
-    const azar = new Uint32Array(total);
-    crypto.getRandomValues(azar);
-    for (let i = total - 1; i > 0; i--) {
-      const j = azar[i] % (i + 1);
-      [mazo[i], mazo[j]] = [mazo[j], mazo[i]];
-    }
-    return mazo.slice(0, cantidad);
-  }
-  const sacarArcanos = (cantidad) => sacar(22, cantidad).map((i) => i + 1);
+  const { sacar, sacarArcanos } = Lecturas;
 
   const opcionesArcanos = Object.entries(D.arcanos).map(([n, a]) => [n, `${n}. ${a.egipcio} (Marsella: ${a.marsella})`]);
   const opcionesRunas = D.runas.map((r, i) => [String(i), `${r.nombre}, ${r.palabra.toLowerCase()}`]);
@@ -122,17 +112,8 @@
         { id: 'zona', tipo: 'select', rotulo: 'Hora oficial del lugar', opciones: D.zonas.map((z) => [z.id, z.nombre]), ayuda: 'La herramienta busca sola qué hora regía ese día, con los cambios de horario de cada época.' }
       ],
       datos(v) {
-        const f = v.f;
-        if (!v.hora) {
-          const desfase = A.desfaseLocal(f.anio, f.mes, f.dia, 12, 0, v.zona);
-          const c = A.cartaSinHora(f.anio, f.mes, f.dia, desfase);
-          return { n: v.n, so: c.sol, lu: c.luna, as: null };
-        }
         const lugar = v.lugar === 'otro' ? { lat: v.lat, lon: v.lon } : D.lugares[Number(v.lugar)];
-        const [hora, minuto] = v.hora.split(':').map(Number);
-        const desfaseMin = A.desfaseLocal(f.anio, f.mes, f.dia, hora, minuto, v.zona);
-        const c = A.carta({ anio: f.anio, mes: f.mes, dia: f.dia, hora, minuto, desfaseMin, latitud: lugar.lat, longitud: lugar.lon });
-        return { n: v.n, so: [A.signo(c.sol)], lu: [A.signo(c.luna)], as: A.signo(c.ascendente) };
+        return { n: v.n, ...Lecturas.datosNatal({ f: v.f, hora: v.hora, lugar, zona: v.zona }) };
       }
     },
 
@@ -173,10 +154,11 @@
         { id: 'n', tipo: 'texto', rotulo: '¿Para quién es?', ejemplo: 'Laura' },
         { id: 'de', tipo: 'texto', rotulo: '¿Quién lo regala?', ejemplo: 'Tu hija Caro' },
         { id: 'sv', tipo: 'select', rotulo: 'Sesión que se regala', opciones: D.servicios.map((s) => [s.nombre, s.nombre]) },
+        { id: 'oc', tipo: 'select', rotulo: 'Ocasión', opcional: true, opciones: [['', 'Sin ocasión'], ['navidad', 'Navidad'], ['anio', 'Año nuevo'], ['reyes', 'Reyes'], ['cumple', 'Cumpleaños']] },
         { id: 'msj', tipo: 'textoLargo', rotulo: 'Dedicatoria', opcional: true },
         { id: 'vence', tipo: 'texto', rotulo: 'Válido hasta', opcional: true, ejemplo: '31 de marzo de 2027' }
       ],
-      datos: (v) => ({ n: v.n, de: v.de, sv: v.sv, msj: v.msj || '', vence: v.vence || '' })
+      datos: (v) => ({ n: v.n, de: v.de, sv: v.sv, oc: v.oc, msj: v.msj || '', vence: v.vence || '' })
     }
   };
 
@@ -360,6 +342,8 @@
   function mostrar(datos) {
     estado.datos = datos;
     $('nota').value = datos.nota || '';
+    Envio.ponerRegalo(datos.rg);
+    $('rg').hidden = SIN_DEDICATORIA.includes(datos.t);
     Render.pintar(Lecturas.armar(datos), $('vista'), {
       editable: true,
       alEditar(id, texto) {
@@ -378,37 +362,12 @@
     const nota = $('nota').value.trim();
     if (nota) d.nota = nota;
     else delete d.nota;
+    const rg = $('rg').hidden ? null : Envio.leerRegalo();
+    if (rg) d.rg = rg;
+    else delete d.rg;
     guardarEnHistorial(d);
     const { id, ...paraEnviar } = d;
     return paraEnviar;
-  }
-
-  const base = Config.urlPublica || location.href.replace(/[^/]*([?#].*)?$/, '');
-  const compartible = base.startsWith('https://');
-  const enlace = () => `${base}lectura.html#${Lecturas.codificar(datosFinales())}`;
-  const textoMensaje = () => Lecturas.mensaje(datosFinales(), compartible ? enlace() : '');
-  const decir = (texto) => { $('estado').textContent = texto; };
-
-  function telefono() {
-    let t = $('telefono').value.replace(/\D/g, '').replace(/^0+/, '');
-    if (!t) return '';
-    if (!t.startsWith('54')) t = '549' + t;
-    return t;
-  }
-
-  function copiar(texto, aviso) {
-    navigator.clipboard.writeText(texto).then(
-      () => decir(aviso),
-      () => decir(`El navegador no dejó copiar. Copialo a mano: ${texto}`)
-    );
-  }
-
-  async function archivoPlaca() {
-    const d = datosFinales();
-    const lienzo = await Render.placa(Lecturas.armar(d));
-    const blob = await new Promise((resolver) => lienzo.toBlob(resolver, 'image/png'));
-    const nombre = N.normalizar(d.n).replace(/[^a-zñ0-9]+/g, '-');
-    return new File([blob], `lectura-${nombre}.png`, { type: 'image/png' });
   }
 
   function iniciar() {
@@ -445,29 +404,7 @@
       window.scrollTo(0, 0);
     });
 
-    $('aviso-enlace').hidden = compartible;
-    $('copiar-enlace').disabled = !compartible;
-    $('compartir-placa').hidden = !navigator.canShare;
-
-    $('enviar').addEventListener('click', () => {
-      window.open(`https://wa.me/${telefono()}?text=${encodeURIComponent(textoMensaje())}`, '_blank', 'noopener');
-    });
-    $('copiar-mensaje').addEventListener('click', () => copiar(textoMensaje(), 'Mensaje copiado.'));
-    $('copiar-enlace').addEventListener('click', () => copiar(enlace(), 'Enlace copiado.'));
-    $('abrir').addEventListener('click', () => window.open(`lectura.html#${Lecturas.codificar(datosFinales())}`, '_blank'));
-    $('bajar-placa').addEventListener('click', async () => {
-      const archivo = await archivoPlaca();
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(archivo);
-      a.download = archivo.name;
-      a.click();
-      URL.revokeObjectURL(a.href);
-      decir('Placa descargada. Adjuntala en el chat de WhatsApp.');
-    });
-    $('compartir-placa').addEventListener('click', async () => {
-      const archivo = await archivoPlaca();
-      await navigator.share({ files: [archivo], text: textoMensaje() });
-    });
+    Envio.conectar(datosFinales);
     $('borrar-historial').addEventListener('click', () => {
       localStorage.removeItem(CLAVE_HISTORIAL);
       pintarHistorial();

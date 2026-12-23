@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0B1B32">
+  <title>Armado completo. Centro Luz Azul</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <div class="pagina">
+    <header class="barra">
+      <span class="barra-marca">Centro Luz Azul</span>
+      <nav><a href="herramienta.html">Lecturas sueltas</a><a href="index.html">Ver la web pública</a></nav>
+    </header>
+
+    <main class="angosta">
+      <section id="paso-datos">
+        <h1>Armado completo</h1>
+        <p class="portada-datos">Cargás los datos una vez y quedan prearmadas todas las lecturas de esa persona. Después las ordenás, corregís lo que quieras, sumás lo tuyo y la mandás.</p>
+        <form id="form-armado" novalidate>
+          <div class="campo">
+            <label for="p-nombre">Nombre completo, como figura en el documento</label>
+            <input id="p-nombre" type="text" autocomplete="off">
+          </div>
+          <div class="campo">
+            <label for="p-dia">Fecha de nacimiento</label>
+            <div class="fila fila-fecha">
+              <input id="p-dia" type="number" inputmode="numeric" min="1" max="31" placeholder="Día">
+              <select id="p-mes" aria-label="Mes"></select>
+              <input id="p-anio" type="number" inputmode="numeric" min="1900" placeholder="Año" aria-label="Año">
+            </div>
+          </div>
+          <div class="campo">
+            <label for="p-hora">Hora de nacimiento (opcional)</label>
+            <input id="p-hora" type="time">
+            <p class="ayuda">Figura en la partida. Sin la hora no se calcula el Ascendente.</p>
+          </div>
+          <div class="campo">
+            <label for="p-lugar">Lugar de nacimiento</label>
+            <select id="p-lugar"></select>
+          </div>
+          <div class="campo">
+            <label for="p-zona">Hora oficial del lugar</label>
+            <select id="p-zona"></select>
+          </div>
+
+          <div class="campo">
+            <label for="a-enf">Enfoque del año</label>
+            <select id="a-enf"></select>
+          </div>
+          <div class="campo">
+            <label for="a-mazo">Mazo</label>
+            <select id="a-mazo">
+              <option value="egipcio">Tarot egipcio</option>
+              <option value="marsella">Tarot de Marsella</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="a-q">Pregunta o tema (opcional)</label>
+            <textarea id="a-q"></textarea>
+            <p class="ayuda">Con pregunta se suman la tirada de tres cartas y las tres runas. Sin pregunta sale una runa de consejo.</p>
+          </div>
+          <div class="aviso error" id="armado-error" role="alert" hidden></div>
+          <button class="boton" type="submit">Prearmar todo</button>
+        </form>
+
+        <section class="seccion" id="guardados" hidden>
+          <h2>Armados guardados en este dispositivo</h2>
+          <ul class="historial" id="guardados-lista"></ul>
+        </section>
+      </section>
+
+      <section id="paso-mesa" hidden>
+        <button class="boton boton-linea" type="button" id="volver">Cargar otra persona</button>
+        <h1 id="mesa-titulo"></h1>
+        <p class="nota">Cada parte se abre tocando su nombre. Los textos con borde punteado se corrigen ahí mismo. Lo que vas cambiando queda guardado en este dispositivo.</p>
+
+        <div id="partes"></div>
+        <div class="acciones">
+          <button class="boton boton-linea" type="button" id="sumar-texto">Sumar un texto tuyo</button>
+        </div>
+        <div class="acciones" id="quitadas"></div>
+
+        <h2 class="separado">Para terminar</h2>
+        <div class="campo">
+          <label for="a-ti">Título (opcional)</label>
+          <input id="a-ti" type="text" autocomplete="off">
+        </div>
+        <div class="campo">
+          <label for="nota">Unas palabras tuyas al final (opcional)</label>
+          <textarea id="nota"></textarea>
+        </div>
+        <details class="plegable" id="rg">
+          <summary>Es un regalo</summary>
+          <div class="campo">
+            <label for="rg-de">¿Quién lo regala?</label>
+            <input id="rg-de" type="text" autocomplete="off" placeholder="Tu hija Caro">
+          </div>
+          <div class="campo">
+            <label for="rg-oc">Ocasión</label>
+            <select id="rg-oc">
+              <option value="">Sin ocasión</option>
+              <option value="navidad">Navidad</option>
+              <option value="anio">Año nuevo</option>
+              <option value="reyes">Reyes</option>
+              <option value="cumple">Cumpleaños</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="rg-msj">Dedicatoria (opcional)</label>
+            <textarea id="rg-msj"></textarea>
+          </div>
+        </details>
+
+        <div class="campo">
+          <label for="telefono">WhatsApp de quien la recibe (opcional)</label>
+          <input id="telefono" inputmode="tel" autocomplete="off" placeholder="2954 123456">
+          <p class="ayuda">Con característica, sin 0 ni 15. Si lo dejás vacío, WhatsApp te deja elegir el contacto.</p>
+        </div>
+        <div class="aviso" id="aviso-enlace" hidden>La página se está usando desde un archivo de esta computadora, así que el enlace no le sirve a otra persona. Mandá la placa o el PDF.</div>
+        <div class="acciones">
+          <button class="boton" type="button" id="enviar">Mandar por WhatsApp</button>
+          <button class="boton boton-linea" type="button" id="abrir">Ver cómo queda y guardar en PDF</button>
+          <button class="boton boton-linea" type="button" id="copiar-mensaje">Copiar el mensaje</button>
+          <button class="boton boton-linea" type="button" id="copiar-enlace">Copiar el enlace</button>
+          <button class="boton boton-linea" type="button" id="compartir-placa">Compartir la placa</button>
+          <button class="boton boton-linea" type="button" id="bajar-placa">Descargar la placa</button>
+        </div>
+        <p class="nota" id="estado" role="status"></p>
+      </section>
+    </main>
+  </div>
+  <script src="js/config.js"></script>
+  <script src="js/datos/numeros.js"></script>
+  <script src="js/datos/tarot.js"></script>
+  <script src="js/datos/signos.js"></script>
+  <script src="js/calculo/numerologia.js"></script>
+  <script src="js/calculo/astro.js"></script>
+  <script src="js/lecturas.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/envio.js"></script>
+  <script src="js/persona.js"></script>
+  <script src="js/armado.js"></script>
+</body>
+</html>

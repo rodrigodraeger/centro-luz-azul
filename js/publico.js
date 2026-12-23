@@ -57,6 +57,15 @@
     $('lista-sesiones').append(art);
   }
 
+  for (const r of D.regalos) {
+    const art = el('article', 'sesion');
+    const enlace = el('a', '', 'Pedir por WhatsApp');
+    enlace.href = wa(`Hola Silvia. ${r.pedido}`);
+    enlace.rel = 'noopener';
+    art.append(el('h3', '', r.nombre), el('p', '', r.texto), enlace);
+    $('lista-regalos').append(art);
+  }
+
   for (const { p, r } of D.preguntas) {
     const d = el('details');
     d.append(el('summary', '', p), el('p', '', r));

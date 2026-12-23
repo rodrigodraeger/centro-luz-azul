@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Con tu nombre y tu fecha de nacimiento, la página arma tu 2027, tu carta numerológica, las cartas de tu año, tu Sol y tu Luna y una runa de consejo.">
+  <meta name="theme-color" content="#0B1B32">
+  <title>Tu lectura al instante. Centro Luz Azul</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <div class="pagina">
+    <header class="barra">
+      <a class="barra-marca" href="index.html">Centro Luz Azul</a>
+      <nav><a href="index.html">Volver a la web</a></nav>
+    </header>
+
+    <main class="angosta">
+      <h1>Tu lectura al instante</h1>
+      <p class="portada-datos">Poné el nombre completo y la fecha de nacimiento. La página calcula todo en el momento y te muestra la lectura para leer, guardar en PDF o mandar por WhatsApp.</p>
+      <p class="nota">Los datos no se guardan en ningún lado. Si es para regalar, cargá el nombre y la fecha de quien la recibe.</p>
+
+      <form id="form-auto" novalidate>
+          <div class="campo">
+            <label for="p-nombre">Nombre completo, como figura en el documento</label>
+            <input id="p-nombre" type="text" autocomplete="off">
+          </div>
+          <div class="campo">
+            <label for="p-dia">Fecha de nacimiento</label>
+            <div class="fila fila-fecha">
+              <input id="p-dia" type="number" inputmode="numeric" min="1" max="31" placeholder="Día">
+              <select id="p-mes" aria-label="Mes"></select>
+              <input id="p-anio" type="number" inputmode="numeric" min="1900" placeholder="Año" aria-label="Año">
+            </div>
+          </div>
+          <div class="campo">
+            <label for="p-hora">Hora de nacimiento (opcional)</label>
+            <input id="p-hora" type="time">
+            <p class="ayuda">Figura en la partida. Sin la hora no se calcula el Ascendente.</p>
+          </div>
+          <div class="campo">
+            <label for="p-lugar">Lugar de nacimiento</label>
+            <select id="p-lugar"></select>
+          </div>
+          <div class="campo">
+            <label for="p-zona">Hora oficial del lugar</label>
+            <select id="p-zona"></select>
+          </div>
+
+        <fieldset class="partes" id="partes">
+          <legend>Qué trae la lectura</legend>
+          <label><input type="checkbox" value="anual" checked> El 2027 mes a mes, con los días de más fuerza</label>
+          <label><input type="checkbox" value="numerologica" checked> La carta numerológica</label>
+          <label><input type="checkbox" value="tarotAnual" checked> La carta del año y una carta para cada mes</label>
+          <label><input type="checkbox" value="natal" checked> Sol, Luna y Ascendente</label>
+          <label><input type="checkbox" value="horoscopo" checked> El horóscopo 2027 del signo</label>
+          <label><input type="checkbox" value="runas" checked> Una runa de consejo</label>
+        </fieldset>
+
+        <details class="plegable" id="rg">
+          <summary>Es un regalo</summary>
+          <div class="campo">
+            <label for="rg-de">¿Quién lo regala?</label>
+            <input id="rg-de" type="text" autocomplete="off" placeholder="Tu hija Caro">
+          </div>
+          <div class="campo">
+            <label for="rg-oc">Ocasión</label>
+            <select id="rg-oc">
+              <option value="">Sin ocasión</option>
+              <option value="navidad">Navidad</option>
+              <option value="anio">Año nuevo</option>
+              <option value="reyes">Reyes</option>
+              <option value="cumple">Cumpleaños</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="rg-msj">Dedicatoria (opcional)</label>
+            <textarea id="rg-msj"></textarea>
+          </div>
+        </details>
+
+        <div class="aviso error" id="auto-error" role="alert" hidden></div>
+        <button class="boton" type="submit">Armar la lectura</button>
+      </form>
+    </main>
+
+    <footer class="pie">
+      <p>Silvia Dal Santo, terapeuta holística. Centro Luz Azul, Toay, La Pampa.</p>
+      <p>Esta lectura es una guía para reflexionar. No reemplaza una consulta médica, psicológica, legal ni financiera.</p>
+    </footer>
+  </div>
+  <script src="js/config.js"></script>
+  <script src="js/datos/numeros.js"></script>
+  <script src="js/datos/tarot.js"></script>
+  <script src="js/datos/signos.js"></script>
+  <script src="js/calculo/numerologia.js"></script>
+  <script src="js/calculo/astro.js"></script>
+  <script src="js/lecturas.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/envio.js"></script>
+  <script src="js/persona.js"></script>
+  <script src="js/automatica.js"></script>
+</body>
+</html>

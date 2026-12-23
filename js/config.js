@@ -25,6 +25,34 @@
 
   raiz.Datos = raiz.Datos || {};
 
+  raiz.Datos.regalos = [
+    {
+      nombre: 'Vale por una sesión',
+      texto: 'Elegís la sesión y quien lo recibe coordina el día con Silvia.',
+      pedido: 'Quiero regalar un vale por una sesión.'
+    },
+    {
+      nombre: 'Su 2027 por escrito',
+      texto: 'La lectura del año de esa persona, mes a mes. Hacen falta su nombre y su cumpleaños.',
+      pedido: 'Quiero regalar la lectura escrita del 2027.'
+    },
+    {
+      nombre: 'Las cartas de su año',
+      texto: 'Tarot del año: la carta de su 2027 y una carta para cada mes.',
+      pedido: 'Quiero regalar el tarot del año.'
+    },
+    {
+      nombre: 'La mesa de fin de año',
+      texto: 'Una carta para cada persona de la mesa, para leer en el brindis. Hace falta la lista de nombres.',
+      pedido: 'Quiero las cartas para la mesa de fin de año.'
+    },
+    {
+      nombre: 'Para una pareja',
+      texto: 'La compatibilidad de dos personas por numerología. Hacen falta los dos nombres y las dos fechas de nacimiento.',
+      pedido: 'Quiero regalar la compatibilidad de pareja.'
+    }
+  ];
+
   raiz.Datos.servicios = [
     {
       id: 'tarot', nombre: 'Tarot egipcio y runas',

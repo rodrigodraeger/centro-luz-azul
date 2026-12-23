@@ -73,6 +73,21 @@
   }
 
   const PINTORES = {
+    capitulo(b) {
+      const nodos = [el('h2', 'capitulo', b.titulo)];
+      if (b.bajada) nodos.push(el('p', 'lectura-bajada', b.bajada));
+      return nodos;
+    },
+    texto(b) {
+      return b.texto.split('\n').filter((r) => r.trim()).map((r) => el('p', '', r));
+    },
+    dedicatoria(b) {
+      const v = el('div', 'vale');
+      if (b.ocasion) v.append(el('p', 'vale-titulo', b.ocasion));
+      v.append(el('p', 'vale-sesion', `Un regalo para ${b.para}`), el('p', 'vale-linea', `De parte de ${b.de}`));
+      if (b.mensaje) v.append(el('blockquote', 'cita', b.mensaje));
+      return [v];
+    },
     parrafo(b, o) {
       return [el('h2', '', b.titulo), parrafoEditable(b.id, b.texto, o)];
     },
@@ -141,7 +156,7 @@
       const v = el('div', 'vale');
       v.append(
         el('p', 'vale-marca', C.marca),
-        el('p', 'vale-titulo', 'Vale por una sesión'),
+        el('p', 'vale-titulo', b.ocasion ? `${b.ocasion}, un vale por una sesión` : 'Vale por una sesión'),
         el('p', 'vale-sesion', b.sesion),
         el('p', 'vale-linea', `Para ${b.para}`),
         el('p', 'vale-linea', `De parte de ${b.de}`)
@@ -161,7 +176,11 @@
     cabecera.innerHTML = cruzDelSur();
     cabecera.append(el('p', 'lectura-marca', `${C.marca}. ${C.terapeuta}`), el('h1', '', modelo.titulo), el('p', 'lectura-bajada', modelo.bajada));
     contenedor.append(cabecera);
-    for (const bloque of modelo.bloques) {
+    pintarBloques(modelo.bloques, contenedor, o);
+  }
+
+  function pintarBloques(bloques, contenedor, o) {
+    for (const bloque of bloques) {
       const seccion = el('section', `bloque bloque-${bloque.tipo}`);
       seccion.append(...PINTORES[bloque.tipo](bloque, o));
       contenedor.append(seccion);
@@ -220,6 +239,13 @@
     ctx.font = '400 30px Cinzel';
     ctx.fillText(C.marca.toUpperCase(), margen, 130);
 
+    if (modelo.regaloDe) {
+      ctx.fillStyle = COLOR.marfil;
+      ctx.font = 'italic 400 38px "EB Garamond"';
+      ctx.fillText(`Un regalo de ${modelo.regaloDe}`, margen, 368);
+      ctx.fillStyle = COLOR.dorado;
+    }
+
     let y = 430;
     ctx.font = '400 68px Cinzel';
     for (const renglon of partirEnRenglones(ctx, modelo.titulo.toUpperCase(), ancho)) {
@@ -260,5 +286,5 @@
     return lienzo;
   }
 
-  raiz.Render = { pintar, placa, cruzDelSur, el, COLOR };
+  raiz.Render = { pintar, pintarBloques, placa, cruzDelSur, el, COLOR };
 })(this);

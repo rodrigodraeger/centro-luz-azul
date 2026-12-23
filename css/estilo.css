@@ -228,7 +228,28 @@ textarea { min-height: 6.5rem; resize: vertical; }
   .fila-dos { grid-template-columns: 1fr; }
 }
 
+/* Lectura completa, dedicatoria y páginas de armado */
+.angosta { max-width: 760px; }
+.separado { margin-top: 2rem; }
+.capitulo { font-size: clamp(1.5rem, 4vw, 2.1rem); }
+.bloque-capitulo { border-top: 1px solid var(--dorado); margin-top: 1.6rem; padding-top: 2rem; }
+.plegable { border-top: 1px solid var(--azul); border-bottom: 1px solid var(--azul); padding: 0.8rem 0; margin-bottom: 1rem; }
+.plegable summary { cursor: pointer; font-weight: 600; }
+.plegable[open] summary { margin-bottom: 0.8rem; }
+.partes { border: 0; padding: 0; margin: 0 0 1rem; }
+.partes legend { font-weight: 600; padding: 0; margin-bottom: 0.4rem; }
+.partes label { font-weight: 400; display: flex; gap: 0.6rem; align-items: baseline; padding: 0.3rem 0; }
+.partes input { width: auto; flex: none; }
+.parte { border-top: 1px solid var(--azul); padding: 0.9rem 0; }
+.parte summary { cursor: pointer; font-family: var(--titulo); color: var(--dorado); font-size: 1.15rem; letter-spacing: 0.02em; }
+.parte .acciones { margin: 0.7rem 0 0.2rem; }
+.boton-chico { padding: 0.3rem 0.8rem; font-size: 1rem; }
+.boton + h1 { margin-top: 1.4rem; }
+.parte .campo input { margin-bottom: 0.6rem; }
+.parte .campo { margin-top: 0.8rem; }
+
 @media print {
+  .bloque-capitulo { break-before: page; border-top: 0; margin-top: 0; }
   :root {
     --noche: #FFFFFF;
     --profundo: #FFFFFF;

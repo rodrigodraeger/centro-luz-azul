@@ -5,6 +5,12 @@
   document.getElementById('firma').textContent =
     `${Config.terapeuta}, ${Config.rol.toLowerCase()}. ${Config.marca}, ${Config.lugar}. WhatsApp ${Config.whatsappVisible}. Instagram @${Config.instagram}.`;
   document.getElementById('imprimir').addEventListener('click', () => window.print());
+  document.getElementById('compartir').addEventListener('click', () => {
+    if (navigator.share) return navigator.share({ title: document.title, url: location.href });
+    return navigator.clipboard.writeText(location.href).then(() => {
+      document.getElementById('estado').textContent = 'Enlace copiado. Pegalo en el chat que quieras.';
+    });
+  });
 
   if (!codigo) {
     contenedor.append(
