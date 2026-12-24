@@ -7,9 +7,11 @@
   document.getElementById('imprimir').addEventListener('click', () => window.print());
   document.getElementById('compartir').addEventListener('click', () => {
     if (navigator.share) return navigator.share({ title: document.title, url: location.href });
-    return navigator.clipboard.writeText(location.href).then(() => {
-      document.getElementById('estado').textContent = 'Enlace copiado. Pegalo en el chat que quieras.';
-    });
+    const decir = (texto) => { document.getElementById('estado').textContent = texto; };
+    return navigator.clipboard.writeText(location.href).then(
+      () => decir('Enlace copiado. Pegalo en el chat que quieras.'),
+      () => decir('El navegador no dejó copiar. Copiá la dirección que figura arriba, en la barra.')
+    );
   });
 
   if (!codigo) {

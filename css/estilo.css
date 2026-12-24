@@ -182,15 +182,16 @@ textarea { min-height: 6.5rem; resize: vertical; }
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 0.6rem 0.3rem;
+  padding: 0.6rem 0.2rem;
   text-align: center;
 }
 .naipe-numero { font-family: var(--titulo); font-size: 1.5rem; line-height: 1; }
-.naipe-nombre { font-family: var(--titulo); font-size: 0.72rem; line-height: 1.25; letter-spacing: 0.03em; overflow-wrap: anywhere; }
+.naipe-nombre { font-family: var(--titulo); font-size: 0.56rem; line-height: 1.3; letter-spacing: 0.03em; }
 .naipe-runa svg { width: 46px; height: 69px; margin-top: 0.4rem; }
 .tirada-compacta .naipe { width: 64px; height: 96px; padding: 0.4rem 0.2rem; }
 .tirada-compacta .naipe-numero { font-size: 1.1rem; }
-.tirada-compacta .naipe-nombre { font-size: 0.56rem; }
+.tirada-compacta .naipe { justify-content: center; }
+.tirada-compacta .naipe-nombre { display: none; }
 .alterno { color: var(--bruma); font-size: 1rem; margin-bottom: 0.3rem; }
 
 .vale { border: 1px solid var(--dorado); border-radius: var(--radio); padding: 1.6rem 1.4rem; }
@@ -260,6 +261,9 @@ textarea { min-height: 6.5rem; resize: vertical; }
   }
   body { font-size: 12.5pt; }
   .no-imprimir { display: none !important; }
-  .bloque { break-inside: avoid; padding: 0.8rem 0; }
-  .tirada-item { break-inside: avoid; }
+  .pagina { padding-bottom: 0; }
+  .pie { margin-top: 1rem; padding-top: 0.8rem; }
+  .bloque { padding: 0.8rem 0; }
+  h2, h3 { break-after: avoid; }
+  .tirada-item, .pie, tr, li, .vale { break-inside: avoid; }
 }

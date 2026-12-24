@@ -75,7 +75,7 @@
         { id: 'ti', tipo: 'select', rotulo: 'Tirada', opciones: Object.entries(D.tiradas).map(([id, t]) => [id, t.nombre]) },
         MAZO, MODO
       ].concat([0, 1, 2].map((i) => ({
-        id: 'c' + i, tipo: 'select', opciones: opcionesArcanos, visible: manual,
+        id: 'c' + i, tipo: 'select', opciones: opcionesArcanos, visible: manual, unica: true,
         rotulo: (v) => `Carta de la posición "${D.tiradas[v.ti].posiciones[i].nombre}"`
       }))),
       datos: (v) => ({
@@ -90,7 +90,7 @@
         { id: 'cant', tipo: 'select', rotulo: 'Tirada', opciones: [['3', 'Las tres Nornas: lo que fue, lo que es y lo que puede ser'], ['1', 'Una runa de consejo']] },
         { ...MODO, rotulo: '¿Quién saca las runas?', opciones: [['auto', 'Las saca la herramienta'], ['manual', 'Cargo las que salieron en mi mesa']] }
       ].concat([0, 1, 2].map((i) => ({
-        id: 'r' + i, tipo: 'select', opciones: opcionesRunas,
+        id: 'r' + i, tipo: 'select', opciones: opcionesRunas, unica: true,
         visible: (v) => manual(v) && i < Number(v.cant),
         rotulo: (v) => (v.cant === '1' ? 'Runa' : `Runa de ${D.nornas[i].nombre}`)
       }))),
@@ -295,6 +295,8 @@
       else if (!vacio && (def.tipo === 'fecha' || def.tipo === 'diaMes') && fechaInvalida(valor)) lista.push(`"${rotulo.textContent}" no es una fecha válida`);
       else if (def.tipo === 'lineas' && valor.length > 21) lista.push('entran hasta 21 personas por tirada');
     }
+    const unicas = camposActivos.filter((x) => x.def.unica && !x.caja.hidden).map((x) => v[x.def.id]);
+    if (new Set(unicas).size < unicas.length) lista.push('hay una carta o runa repetida');
     return lista;
   }
 
