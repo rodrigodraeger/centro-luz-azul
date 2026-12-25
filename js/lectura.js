@@ -31,6 +31,8 @@
   }
   document.title = `${modelo.titulo}. ${Config.marca}`;
   Render.pintar(modelo, contenedor);
+  // Afuera del último bloque, Chrome imprime la firma sola en otra hoja o la corta al medio.
+  contenedor.lastElementChild.append(document.querySelector('.pie'));
   const saludo = `Hola Silvia. Leí "${modelo.titulo}" y quiero hacerte una consulta.`;
   document.getElementById('escribir').href = `https://wa.me/${Config.whatsapp}?text=${encodeURIComponent(saludo)}`;
 })();

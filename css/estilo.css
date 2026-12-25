@@ -275,6 +275,12 @@ textarea { min-height: 6.5rem; resize: vertical; }
   .pagina { padding-bottom: 0; }
   .pie { margin-top: 1rem; padding-top: 0.8rem; break-before: avoid; }
   .bloque { padding: 0.8rem 0; }
-  h2, h3, .bloque-meses .nota, .meses tr:nth-child(-n+3) { break-after: avoid; }
-  .tirada-item, .pie, .nota, tr, .bloque-lista, .bloque-ficha, .vale { break-inside: avoid; }
+  .bloque:last-child { padding-bottom: 0; }
+  /* En grilla, Chrome deja el título en una hoja y sus cartas en la siguiente. */
+  .tirada { display: block; }
+  .tirada-item, .tirada-texto { display: flow-root; }
+  .tirada-item + .tirada-item { margin-top: 1.2rem; }
+  .naipe { float: left; margin-right: 1rem; }
+  h2, h3, h2 + .nota, .meses tr:nth-child(-n+3) { break-after: avoid; }
+  .bloque-parrafo, .bloque-cita, .bloque-lista, .bloque-ficha, .bloque-texto p, .tirada-item, .vale, .nota, .pie, tr { break-inside: avoid; }
 }
