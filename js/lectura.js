@@ -33,6 +33,9 @@
   Render.pintar(modelo, contenedor);
   // Afuera del último bloque, Chrome imprime la firma sola en otra hoja o la corta al medio.
   contenedor.lastElementChild.append(document.querySelector('.pie'));
-  const saludo = `Hola Silvia. Leí "${modelo.titulo}" y quiero hacerte una consulta.`;
+  const vale = modelo.bloques.find((b) => b.tipo === 'vale');
+  const saludo = vale
+    ? `Hola Silvia. Tengo un vale a nombre de ${vale.para} por una sesión de ${vale.sesion}. Quiero coordinar el día.`
+    : `Hola Silvia. Leí "${modelo.titulo}" y quiero hacerte una consulta.`;
   document.getElementById('escribir').href = `https://wa.me/${Config.whatsapp}?text=${encodeURIComponent(saludo)}`;
 })();
