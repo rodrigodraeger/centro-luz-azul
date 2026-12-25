@@ -35,7 +35,7 @@
       egipcio: 'El Jerarca', marsella: 'El Papa', clave: 'Enseñanza',
       general: 'Buscá consejo de alguien con experiencia. Carta de aprendizaje, tradición, acuerdos formales y fe.',
       amor: 'Compromiso formal, bendición familiar o necesidad de hablar con sinceridad.',
-      trabajo: 'Estudios, títulos, contratos y maestros que guían.',
+      trabajo: 'Estudios, títulos, contratos y alguien que enseña.',
       consejo: 'Preguntale a quien ya recorrió ese camino.'
     },
     6: {
@@ -266,7 +266,7 @@
       mensaje: 'Runa del día. Llega un cambio para bien, claridad después de una etapa oscura.',
       consejo: 'Abrite a lo nuevo.' },
     { nombre: 'Othala', palabra: 'Herencia', trazos: 'M10 3L16 10L10 17L4 10ZM10 17L4 24M10 17L16 24',
-      mensaje: 'Runa de la casa y los ancestros. Habla de familia, raíces, bienes y de lo que heredaste.',
+      mensaje: 'Runa de la casa y de quienes vinieron antes. Habla de familia, raíces, bienes y de lo que heredaste.',
       consejo: 'Honrá de dónde venís.' }
   ];
 

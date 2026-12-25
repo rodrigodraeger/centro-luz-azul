@@ -37,7 +37,9 @@
     return JSON.parse(new TextDecoder().decode(bytes));
   }
 
+  // Sin prototipo: la clave llega en el enlace y tiene que existir acá.
   const OCASIONES = {
+    __proto__: null,
     navidad: 'Para esta Navidad',
     anio: 'Para recibir el año nuevo',
     reyes: 'Para Reyes',
@@ -74,17 +76,17 @@
   // Todas las lecturas que salen solas de un nombre completo y una fecha. Con pregunta suma la tirada de tres cartas y las tres runas.
   function prearmar(p) {
     const N = raiz.Numerologia;
-    const A = raiz.Astro;
     const f = p.f;
     const cv = N.caminoDeVida(f.dia, f.mes, f.anio);
     const ex = N.expresion(p.nombre);
-    const mediodia = A.carta({ anio: f.anio, mes: f.mes, dia: f.dia, hora: 12, minuto: 0, desfaseMin: A.desfaseLocal(f.anio, f.mes, f.dia, 12, 0, p.zona), latitud: 0, longitud: 0 });
+    const natal = datosNatal(p);
     const partes = [
       { t: 'anual', ap: N.anioPersonal(f.dia, f.mes, C.anio), enf: p.enf || 'general' },
       { t: 'numerologica', cv, al: N.alma(p.nombre), ex, pe: N.personalidad(p.nombre), di: N.diaDeNacimiento(f.dia), ma: N.madurez(cv, ex) },
       { t: 'tarotAnual', mazo: p.mazo, c: N.cartaDelAnio(f.dia, f.mes, C.anio), ms: sacarArcanos(12) },
-      { t: 'natal', ...datosNatal(p) },
-      { t: 'horoscopo', sg: A.signo(mediodia.sol) }
+      { t: 'natal', ...natal },
+      // Sin la hora, a quien nació el día en que el Sol cambia de signo le tocan los dos.
+      ...natal.so.map((sg) => ({ t: 'horoscopo', sg }))
     ];
     if (p.q) {
       partes.push({ t: 'tres', q: p.q, ti: 'tiempo', mazo: p.mazo, cs: sacarArcanos(3) });
@@ -107,11 +109,16 @@
     };
   }
 
+  // "Tu hija Caro" y "El equipo" se cargan con mayúscula: en la frase quedan "de tu hija Caro" y "del equipo".
+  const enMedio = (nombre) => nombre.replace(/^(Tus?|Tod[oa]s?|El|L[ao]s?) /, (m) => m.toLowerCase());
+  const deQuien = (de) => `de ${enMedio(de)}`.replace(/^de el /, 'del ');
+
   function nombreNumero(n) {
     return `${n} (${D.numeros[n].palabra})`;
   }
 
   const ARMADORES = {
+    __proto__: null,
     anual(d, tx) {
       const anio = D.anios[d.ap];
       const enfoque = D.enfoques[d.enf || 'general'];
@@ -139,7 +146,7 @@
           { id: 'anio', tipo: 'parrafo', titulo: `Tu año personal es ${d.ap}. ${anio.titulo}`, texto: tx('anio', anio.texto) },
           {
             id: 'meses', tipo: 'meses', titulo: 'Tus doce meses',
-            nota: `Cada mes tiene su número. Los que dicen "mes fuerte" son los mejores para ${enfoque.nombre.toLowerCase()}. Los días de más fuerza repiten el número de tu año.`,
+            nota: `Cada mes tiene su número. Los que dicen "mes fuerte" son los mejores para ${enfoque.para}. Los días de más fuerza repiten el número de tu año.`,
             meses
           },
           { id: 'op', tipo: 'lista', titulo: 'Tres oportunidades', items: anio.oportunidades },
@@ -284,7 +291,7 @@
       if (d.as !== null && d.as !== undefined) {
         bloques.push({ id: 'as', tipo: 'parrafo', titulo: `Ascendente en ${D.signos[d.as].nombre}`, texto: tx('as', D.signos[d.as].asc) });
       } else {
-        bloques.push({ id: 'as', tipo: 'parrafo', titulo: 'Ascendente', texto: tx('as', 'Para calcular el Ascendente hace falta la hora de nacimiento. Figura en la partida de nacimiento.') });
+        bloques.push({ id: 'as', tipo: 'parrafo', titulo: 'Ascendente', texto: tx('as', 'Para calcular el Ascendente hacen falta la hora y el lugar de nacimiento. La hora figura en la partida.') });
       }
       bloques.push({ id: 'cierre', tipo: 'parrafo', titulo: 'Lo que sigue', texto: tx('cierre', 'El Sol es tu esencia, la Luna es tu mundo emocional y el Ascendente es tu forma de salir al mundo. La carta natal completa suma los demás planetas y las doce casas, y se mira en sesión.') });
       const destacados = [`Sol en ${nombres(d.so)}`, `Luna en ${nombres(d.lu)}`];
@@ -367,7 +374,7 @@
       }
       return {
         titulo: d.ti || `La lectura completa de ${d.n}`,
-        bajada: partes.length === 1 ? partes[0].bajada : `Tiene ${partes.length} partes, para leer con tiempo.`,
+        bajada: partes.length > 1 ? `Tiene ${partes.length} partes, para leer con tiempo.` : partes.map((m) => m.bajada).join(''),
         destacados: partes.map((m) => m.destacados[0]).filter(Boolean),
         bloques
       };
@@ -377,28 +384,28 @@
       return {
         titulo: 'Vale de regalo',
         bajada: `Para ${d.n}.`,
-        destacados: [`Para ${d.n}`, d.sv, `De parte de ${d.de}`].concat(d.vence ? [`Válido hasta el ${d.vence}`] : []),
+        destacados: [d.sv, `De parte ${deQuien(d.de)}`].concat(d.vence ? [`Válido hasta el ${d.vence}`] : []),
         bloques: [{
-          id: 'vale', tipo: 'vale', para: d.n, de: d.de, sesion: d.sv, mensaje: d.msj || '', vence: d.vence || '',
-          ocasion: Object.hasOwn(OCASIONES, d.oc) ? OCASIONES[d.oc] : ''
+          id: 'vale', tipo: 'vale', para: d.n, de: deQuien(d.de), sesion: d.sv, mensaje: d.msj || '', vence: d.vence || '',
+          ocasion: OCASIONES[d.oc] || ''
         }]
       };
     }
   };
 
   function armar(d) {
-    if (!Object.hasOwn(ARMADORES, d.t)) throw new Error('Tipo de lectura desconocido');
     const armador = ARMADORES[d.t];
+    if (!armador) throw new Error('Tipo de lectura desconocido');
     const tx = (id, porDefecto) => (d.x && d.x[id] !== undefined ? d.x[id] : porDefecto);
     const modelo = armador(d, tx);
     modelo.tipo = d.t;
     modelo.para = d.n;
     if (d.nota) modelo.bloques.push({ id: 'nota_silvia', tipo: 'cita', titulo: `Unas palabras de ${C.terapeuta.split(' ')[0]}`, texto: d.nota });
     if (d.rg) {
-      modelo.regaloDe = d.rg.de;
+      modelo.regaloDe = deQuien(d.rg.de);
       modelo.bloques.unshift({
-        tipo: 'dedicatoria', para: d.n, de: d.rg.de, mensaje: d.rg.msj || '',
-        ocasion: Object.hasOwn(OCASIONES, d.rg.oc) ? OCASIONES[d.rg.oc] : ''
+        tipo: 'dedicatoria', para: d.n, de: modelo.regaloDe, mensaje: d.rg.msj || '',
+        ocasion: OCASIONES[d.rg.oc] || ''
       });
     }
     return modelo;
@@ -411,16 +418,16 @@
     tarotAnual: (d) => `Hola ${d.n}. Estas son tus cartas del ${C.anio}: la carta de tu año y una para cada mes.`,
     tres: (d) => `Hola ${d.n}. Ya tiré las cartas para tu pregunta. Acá está la lectura.`,
     runas: (d) => `Hola ${d.n}. Consulté las runas por tu tema. Esto es lo que salió.`,
-    natal: (d) => `Hola ${d.n}. Calculé tu Sol, tu Luna y tu Ascendente. Es el primer paso de tu carta natal.`,
+    natal: (d) => `Hola ${d.n}. Calculé tu Sol${d.as === null ? ' y tu Luna' : ', tu Luna y tu Ascendente'}. Es el primer paso de tu carta natal.`,
     horoscopo: (d) => `Hola ${d.n}. Te mando el horóscopo ${C.anio} de tu signo.`,
-    grupo: (d) => `Hola. Les mando las cartas que salieron en ${d.n}, una para cada persona.`,
+    grupo: (d) => `Hola. Les mando las cartas que salieron en ${enMedio(d.n)}, una para cada persona.`,
     conjunto: (d) => `Hola ${d.n}. Ya está tu lectura completa.${d.ps.length > 1 ? ` Tiene ${d.ps.length} partes, para leer con tiempo.` : ''}`,
     sesion: (d) => `Hola ${d.n}. Te dejo por escrito lo que apareció en tu sesión, para que lo tengas a mano.`,
-    regalo: (d) => `Hola ${d.n}. ${d.de} te regala una sesión en ${C.marca}: ${d.sv}. Cuando quieras coordinamos el día.`
+    regalo: (d) => `Hola ${d.n}. Tenés un regalo ${deQuien(d.de)} en ${C.marca}: ${d.sv}. Cuando quieras coordinamos el día.`
   };
 
   function mensaje(d, enlace) {
-    const partes = [d.rg ? `Hola ${d.n}. ${d.rg.de} te regala una lectura de ${C.marca}: ${armar(d).titulo}.` : SALUDOS[d.t](d)];
+    const partes = [d.rg ? `Hola ${d.n}. Tenés un regalo ${deQuien(d.rg.de)}, una lectura de ${C.marca}: ${armar(d).titulo}.` : SALUDOS[d.t](d)];
     if (enlace) partes.push(`La podés abrir acá:\n${enlace}`);
     partes.push(`${C.terapeuta}\n${C.marca}`);
     return partes.join('\n\n');

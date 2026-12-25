@@ -84,7 +84,7 @@
     dedicatoria(b) {
       const v = el('div', 'vale');
       if (b.ocasion) v.append(el('p', 'vale-titulo', b.ocasion));
-      v.append(el('p', 'vale-sesion', `Un regalo para ${b.para}`), el('p', 'vale-linea', `De parte de ${b.de}`));
+      v.append(el('p', 'vale-sesion', `Un regalo para ${b.para}`), el('p', 'vale-linea', `De parte ${b.de}`));
       if (b.mensaje) v.append(el('blockquote', 'cita', b.mensaje));
       return [v];
     },
@@ -159,7 +159,7 @@
         el('p', 'vale-titulo', b.ocasion ? `${b.ocasion}, un vale por una sesión` : 'Vale por una sesión'),
         el('p', 'vale-sesion', b.sesion),
         el('p', 'vale-linea', `Para ${b.para}`),
-        el('p', 'vale-linea', `De parte de ${b.de}`)
+        el('p', 'vale-linea', `De parte ${b.de}`)
       );
       if (b.mensaje) v.append(el('blockquote', 'cita', b.mensaje));
       if (b.vence) v.append(el('p', 'nota', `Válido hasta el ${b.vence}.`));
@@ -242,7 +242,7 @@
     if (modelo.regaloDe) {
       ctx.fillStyle = COLOR.marfil;
       ctx.font = 'italic 400 38px "EB Garamond"';
-      ctx.fillText(`Un regalo de ${modelo.regaloDe}`, margen, 368);
+      ctx.fillText(`Un regalo ${modelo.regaloDe}`, margen, 340, ancho);
       ctx.fillStyle = COLOR.dorado;
     }
 

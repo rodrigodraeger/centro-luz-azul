@@ -20,11 +20,13 @@
     $('rg').open = Boolean(rg);
   }
 
-  function telefono() {
-    let t = $('telefono').value.replace(/\D/g, '').replace(/^0+/, '');
+  // Número argentino escrito con 0, con 15 o con +54: sale como lo pide wa.me, 549 más característica y número. Con + de otro país queda igual.
+  function telefono(escrito) {
+    const digitos = escrito.replace(/\D/g, '');
+    if (/^\s*\+(?!\s*54)/.test(escrito)) return digitos;
+    const t = digitos.replace(/^0+/, '').replace(/^54/, '').replace(/^9/, '').replace(/^0+/, '');
     if (!t) return '';
-    if (!t.startsWith('54')) t = '549' + t;
-    return t;
+    return '549' + (t.length === 12 ? t.replace(/^(\d{2,4})15/, '$1') : t);
   }
 
   // datos: () => la lectura tal como va a viajar en el enlace
@@ -51,7 +53,7 @@
     $('compartir-placa').hidden = !navigator.canShare;
 
     $('enviar').addEventListener('click', () => {
-      window.open(`https://wa.me/${telefono()}?text=${encodeURIComponent(textoMensaje())}`, '_blank', 'noopener');
+      window.open(`https://wa.me/${telefono($('telefono').value)}?text=${encodeURIComponent(textoMensaje())}`, '_blank', 'noopener');
     });
     $('copiar-mensaje').addEventListener('click', () => copiar(textoMensaje(), 'Mensaje copiado.'));
     $('copiar-enlace').addEventListener('click', () => copiar(enlace(datos()), 'Enlace copiado.'));
@@ -71,5 +73,5 @@
     });
   }
 
-  raiz.Envio = { conectar, leerRegalo, ponerRegalo, enlace };
+  raiz.Envio = { conectar, leerRegalo, ponerRegalo, enlace, telefono };
 })(this);

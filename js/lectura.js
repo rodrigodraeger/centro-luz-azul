@@ -13,18 +13,22 @@
       () => decir('El navegador no dejó copiar. Copiá la dirección que figura arriba, en la barra.')
     );
   });
+  // Otro enlace abierto en la misma pestaña cambia solo el hash: sin recargar seguiría la lectura anterior.
+  window.addEventListener('hashchange', () => location.reload());
 
-  if (!codigo) {
+  let modelo;
+  try {
+    modelo = Lecturas.armar(Lecturas.decodificar(codigo));
+  } catch (error) {
     contenedor.append(
       Render.el('h1', '', 'Falta la lectura'),
-      Render.el('p', '', 'Este enlace llegó incompleto. Pedile a Silvia que te lo mande otra vez.')
+      Render.el('p', '', 'Este enlace llegó incompleto. Si el mensaje de WhatsApp dice "Leer más", tocalo y volvé a abrir el enlace. Si sigue igual, pedile a Silvia que te lo mande otra vez.')
     );
     document.getElementById('escribir').href = `https://wa.me/${Config.whatsapp}`;
-    return;
+    document.getElementById('compartir').hidden = true;
+    document.getElementById('imprimir').hidden = true;
+    throw error;
   }
-
-  const datos = Lecturas.decodificar(codigo);
-  const modelo = Lecturas.armar(datos);
   document.title = `${modelo.titulo}. ${Config.marca}`;
   Render.pintar(modelo, contenedor);
   const saludo = `Hola Silvia. Leí "${modelo.titulo}" y quiero hacerte una consulta.`;

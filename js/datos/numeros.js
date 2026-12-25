@@ -9,12 +9,12 @@
   };
 
   D.enfoques = {
-    general: { nombre: 'General', numeros: [1, 8] },
-    amor: { nombre: 'Amor y vínculos', numeros: [2, 6] },
-    dinero: { nombre: 'Dinero', numeros: [4, 8] },
-    trabajo: { nombre: 'Trabajo y proyectos', numeros: [1, 3] },
-    salud: { nombre: 'Bienestar', numeros: [6, 7] },
-    espiritual: { nombre: 'Camino espiritual', numeros: [7, 9] }
+    general: { nombre: 'General', para: 'empezar cosas y concretarlas', numeros: [1, 8] },
+    amor: { nombre: 'Amor y vínculos', para: 'el amor y los vínculos', numeros: [2, 6] },
+    dinero: { nombre: 'Dinero', para: 'el dinero', numeros: [4, 8] },
+    trabajo: { nombre: 'Trabajo y proyectos', para: 'el trabajo y los proyectos', numeros: [1, 3] },
+    salud: { nombre: 'Bienestar', para: 'el bienestar', numeros: [6, 7] },
+    espiritual: { nombre: 'Camino espiritual', para: 'el camino espiritual', numeros: [7, 9] }
   };
 
   D.anios = {

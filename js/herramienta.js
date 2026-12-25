@@ -32,7 +32,7 @@
 
     numerologica: {
       campos: [
-        { id: 'n', tipo: 'texto', rotulo: 'Nombre completo, como figura en el documento', ejemplo: 'Laura Beatriz Gómez' },
+        { id: 'n', tipo: 'texto', rotulo: 'Nombre completo, como figura en el documento', ejemplo: 'Laura Beatriz Gómez', sirve: (n) => N.alma(n) && N.personalidad(n) },
         { id: 'f', tipo: 'fecha', rotulo: 'Fecha de nacimiento' }
       ],
       datos(v) {
@@ -44,9 +44,9 @@
 
     pareja: {
       campos: [
-        { id: 'n', tipo: 'texto', rotulo: 'Nombre de la primera persona', ejemplo: 'Laura' },
+        { id: 'n', tipo: 'texto', rotulo: 'Nombre de la primera persona', ejemplo: 'Laura', sirve: N.alma },
         { id: 'f', tipo: 'fecha', rotulo: 'Su fecha de nacimiento' },
-        { id: 'n2', tipo: 'texto', rotulo: 'Nombre de la segunda persona', ejemplo: 'Martín' },
+        { id: 'n2', tipo: 'texto', rotulo: 'Nombre de la segunda persona', ejemplo: 'Martín', sirve: N.alma },
         { id: 'f2', tipo: 'fecha', rotulo: 'Su fecha de nacimiento' }
       ],
       datos: (v) => ({
@@ -106,14 +106,14 @@
         NOMBRE,
         { id: 'f', tipo: 'fecha', rotulo: 'Fecha de nacimiento' },
         { id: 'hora', tipo: 'hora', rotulo: 'Hora de nacimiento', opcional: true, ayuda: 'Figura en la partida. Sin la hora no se calcula el Ascendente.' },
-        { id: 'lugar', tipo: 'select', rotulo: 'Lugar de nacimiento', opciones: D.lugares.map((l, i) => [String(i), l.nombre]).concat([['otro', 'Otro lugar: cargo latitud y longitud']]) },
+        { id: 'lugar', tipo: 'select', rotulo: 'Lugar de nacimiento', opciones: [['', 'Elegí el lugar']].concat(D.lugares.map((l, i) => [String(i), l.nombre]), [['otro', 'Otro lugar: cargo latitud y longitud']]) },
         { id: 'lat', tipo: 'numero', rotulo: 'Latitud en grados (Sur con signo menos)', ejemplo: '-36.62', visible: (v) => v.lugar === 'otro' },
         { id: 'lon', tipo: 'numero', rotulo: 'Longitud en grados (Oeste con signo menos)', ejemplo: '-64.29', visible: (v) => v.lugar === 'otro' },
-        { id: 'zona', tipo: 'select', rotulo: 'Hora oficial del lugar', opciones: D.zonas.map((z) => [z.id, z.nombre]), ayuda: 'La herramienta busca sola qué hora regía ese día, con los cambios de horario de cada época.' }
+        { id: 'zona', tipo: 'select', rotulo: 'Hora oficial del lugar', opciones: D.zonas.map((z) => [z.id, z.nombre]), visible: (v) => v.lugar === 'otro', ayuda: 'La herramienta busca sola qué hora regía ese día, con los cambios de horario de cada época.' }
       ],
       datos(v) {
-        const lugar = v.lugar === 'otro' ? { lat: v.lat, lon: v.lon } : D.lugares[Number(v.lugar)];
-        return { n: v.n, ...Lecturas.datosNatal({ f: v.f, hora: v.hora, lugar, zona: v.zona }) };
+        const lugar = v.lugar === 'otro' ? { lat: v.lat, lon: v.lon, zona: v.zona } : D.lugares[Number(v.lugar)];
+        return { n: v.n, ...Lecturas.datosNatal({ f: v.f, hora: v.hora, lugar, zona: lugar.zona }) };
       }
     },
 
@@ -293,6 +293,7 @@
       const vacio = valor === '' || (Array.isArray(valor) && valor.length === 0);
       if (vacio && !def.opcional) lista.push(`falta "${rotulo.textContent}"`);
       else if (!vacio && (def.tipo === 'fecha' || def.tipo === 'diaMes') && fechaInvalida(valor)) lista.push(`"${rotulo.textContent}" no es una fecha válida`);
+      else if (def.sirve && !def.sirve(valor)) lista.push(`en "${rotulo.textContent}" va el nombre escrito entero, sin iniciales`);
       else if (def.tipo === 'lineas' && valor.length > 21) lista.push('entran hasta 21 personas por tirada');
     }
     const unicas = camposActivos.filter((x) => x.def.unica && !x.caja.hidden).map((x) => v[x.def.id]);
@@ -356,6 +357,7 @@
     $('paso-tipo').hidden = true;
     $('paso-vista').hidden = false;
     $('estado').textContent = '';
+    $('telefono').value = '';
     $('paso-vista').scrollIntoView();
   }
 

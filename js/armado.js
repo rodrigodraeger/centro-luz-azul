@@ -35,7 +35,7 @@
       });
       const acciones = el('span');
       acciones.append(abrir, ' ', borrar);
-      li.append(el('span', '', `${a.n}, ${a.ps.length} partes, ${dia}`), acciones);
+      li.append(el('span', '', `${a.n}, ${a.ps.length} ${a.ps.length === 1 ? 'parte' : 'partes'}, ${dia}`), acciones);
       $('guardados-lista').append(li);
     }
   }
@@ -47,7 +47,11 @@
     return b;
   }
 
-  const nombreParte = (p) => (p.t === 'libre' ? p.ti || 'Texto tuyo' : Lecturas.TIPOS.find((t) => t.id === p.t).nombre);
+  const nombreParte = (p) => {
+    if (p.t === 'libre') return p.ti || 'Texto tuyo';
+    const nombre = Lecturas.TIPOS.find((t) => t.id === p.t).nombre;
+    return p.t === 'horoscopo' ? `${nombre}, ${Datos.signos[p.sg].nombre}` : nombre;
+  };
 
   function cuerpoLibre(p, resumen, i) {
     const titulo = el('input');
@@ -165,6 +169,7 @@
     $('nota').value = a.nota || '';
     Envio.ponerRegalo(a.rg);
     $('estado').textContent = '';
+    $('telefono').value = '';
     pintarPartes();
     $('paso-datos').hidden = true;
     $('paso-mesa').hidden = false;
