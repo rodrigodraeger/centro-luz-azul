@@ -35,7 +35,7 @@
   contenedor.lastElementChild.append(document.querySelector('.pie'));
   const vale = modelo.bloques.find((b) => b.tipo === 'vale');
   const saludo = vale
-    ? `Hola Silvia. Tengo un vale a nombre de ${vale.para} por una sesión de ${vale.sesion}. Quiero coordinar el día.`
+    ? `Hola Silvia. Tengo un vale a nombre de ${vale.para}: ${vale.sesion}. Quiero coordinar el día.`
     : `Hola Silvia. Leí "${modelo.titulo}" y quiero hacerte una consulta.`;
   document.getElementById('escribir').href = `https://wa.me/${Config.whatsapp}?text=${encodeURIComponent(saludo)}`;
 })();

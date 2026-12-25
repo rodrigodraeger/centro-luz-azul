@@ -156,7 +156,7 @@
       const v = el('div', 'vale');
       v.append(
         el('p', 'vale-marca', C.marca),
-        el('p', 'vale-titulo', b.ocasion ? `${b.ocasion}, un vale por una sesión` : 'Vale por una sesión'),
+        el('p', 'vale-titulo', b.ocasion ? `${b.ocasion}, un vale por` : 'Vale por'),
         el('p', 'vale-sesion', b.sesion),
         el('p', 'vale-linea', `Para ${b.para}`),
         el('p', 'vale-linea', `De parte ${b.de}`)
